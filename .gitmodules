@@ -1,0 +1,3 @@
+[submodule "buildroot/Buildroot-YuzukiSBC"]
+	path = buildroot/Buildroot-YuzukiSBC
+	url = https://github.com/eljuguetero/Buildroot-YuzukiSBC.git
