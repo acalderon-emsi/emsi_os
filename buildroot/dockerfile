@@ -1,0 +1,13 @@
+FROM ubuntu:16.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Download basic build tools
+RUN apt-get update \
+    && apt-get --yes upgrade \ 
+    && apt-get install --yes --no-install-recommends wget unzip build-essential \
+    git bc swig libncurses5-dev libpython3-dev libssl-dev pkg-config zlib1g-dev file \
+    libusb-dev libusb-1.0-0-dev python3-pip gawk cpio  rsync
+    
+WORKDIR /buildroot
+

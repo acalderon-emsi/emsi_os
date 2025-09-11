@@ -1,0 +1,12 @@
+services:
+  buildroot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: buildroot_t113
+    restart: unless-stopped
+    volumes:
+      - ./Buildroot-YuzukiSBC:/buildroot
+    stdin_open: true
+    tty: true
+    command: ["/bin/bash"]
