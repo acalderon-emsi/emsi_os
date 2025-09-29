@@ -1,0 +1,32 @@
+#!/bin/bash
+
+export DEBIAN_FRONTEND=noninteractive
+export LC_ALL=C
+export LANG=C
+
+apt update && apt -y upgrade
+
+apt install -y locales && locale-gen en_US.UTF-8 && update-locale LANG=en_US.UTF-8
+
+apt install -y \
+      g++ \
+      libterm-readline-perl-perl \
+      libyaml-cpp-dev\
+      vim
+
+apt install -y python3 \
+            python3-venv \
+            python3-pip
+
+apt install -y  \
+	iproute2 \
+	iputils-ping   \
+	openssh-server \
+	openvpn \
+	strongswan \
+	strongswan-swanctl \
+	wireguard \
+	xl2tpd
+
+
+
