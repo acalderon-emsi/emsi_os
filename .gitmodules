@@ -1,3 +1,9 @@
 [submodule "buildroot/Buildroot-YuzukiSBC"]
 	path = buildroot/Buildroot-YuzukiSBC
 	url = https://github.com/eljuguetero/Buildroot-YuzukiSBC.git
+[submodule "linux"]
+	path = linux
+	url = https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+[submodule "u-boot"]
+	path = u-boot
+	url = https://github.com/u-boot/u-boot.git
