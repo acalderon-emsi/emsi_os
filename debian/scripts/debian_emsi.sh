@@ -28,5 +28,8 @@ apt install -y  \
 	wireguard \
 	xl2tpd
 
-
+apt install -y \
+	network-manager \
+	modemmanager \
+	mobile-broadband-provider-info
 

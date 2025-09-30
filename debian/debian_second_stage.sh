@@ -6,9 +6,8 @@ cd $SCRIPT_DIR
 
 TARGET_DIR=debian_fs
 
-sudo mount --rbind --make-rslave /dev ${TARGET_DIR}/dev/
-sudo mount --rbind --make-rslave /sys ${TARGET_DIR}/sys/
-sudo mount -t proc /proc ${TARGET_DIR}/proc
+./debian_mount.sh
 
 sudo chroot $TARGET_DIR /debootstrap/debootstrap --second-stage
 
+./debian_umount.sh
