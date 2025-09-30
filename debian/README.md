@@ -1,16 +1,19 @@
+# Debian build for the EMSI Gateway 
 
-## Wrapper for Debian debootstrap (stage 1)
-```
-debian_first_stage.sh
-```
+Execute the following scripts sequentially:
 
-## Wrapper for Debian debootstrap (stage 1)
+### Wrapper for Debian debootstrap (stage 1)
 ```
-debian_second_stage.sh
+./debian_first_stage.sh
 ```
 
-## Script for EMSI-Gateway packages
+### Wrapper for Debian debootstrap (stage 2)
 ```
-debian_emsi_stage.sh
+./debian_second_stage.sh
+```
+
+### Script for EMSI-Gateway packages
+```
+./debian_emsi_stage.sh
 ```
 
