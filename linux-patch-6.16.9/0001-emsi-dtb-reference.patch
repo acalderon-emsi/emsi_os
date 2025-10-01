@@ -1,0 +1,38 @@
+diff --git a/arch/arm/boot/dts/allwinner/Makefile b/arch/arm/boot/dts/allwinner/Makefile
+index d799ad153b37..fbef59029604 100644
+--- a/arch/arm/boot/dts/allwinner/Makefile
++++ b/arch/arm/boot/dts/allwinner/Makefile
+@@ -257,6 +257,7 @@ dtb-$(CONFIG_MACH_SUN8I) += \
+ 	sun8i-s3-lichee-zero-plus.dtb \
+ 	sun8i-s3-pinecube.dtb \
+ 	sun8i-t113s-mangopi-mq-r-t113.dtb \
++	sun8i-t113s-emsi-gateway.dtb \
+ 	sun8i-t3-cqa3t-bv3.dtb \
+ 	sun8i-v3-sl631-imx179.dtb \
+ 	sun8i-v3s-anbernic-rg-nano.dtb \
+diff --git a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+index e4175adb028d..eb82b1900aec 100644
+--- a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
++++ b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+@@ -132,6 +132,12 @@ uart1_pg6_pins: uart1-pg6-pins {
+ 				function = "uart1";
+ 			};
+ 
++			/omit-if-no-ref/
++			uart0_pe2_pins: uart0-pe2-pins {
++				pins = "PE2", "PE3";
++				function = "uart0";
++			};
++
+ 			/omit-if-no-ref/
+ 			uart1_pg8_rts_cts_pins: uart1-pg8-rts-cts-pins {
+ 				pins = "PG8", "PG9";
+@@ -240,7 +246,7 @@ uart0: serial@2500000 {
+ 			resets = <&ccu RST_BUS_UART0>;
+ 			dmas = <&dma 14>, <&dma 14>;
+ 			dma-names = "tx", "rx";
+-			status = "disabled";
++			status = "ok";
+ 		};
+ 
+ 		uart1: serial@2500400 {
