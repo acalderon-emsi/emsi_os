@@ -9,10 +9,10 @@ apt update && apt -y upgrade
 apt install -y locales && locale-gen en_US.UTF-8 && update-locale LANG=en_US.UTF-8
 
 apt install -y \
+      firmware-realtek \
       g++ \
       libterm-readline-perl-perl \
       libyaml-cpp-dev\
-      linux-firmware \
       usbutils \
       vim
 
