@@ -12,6 +12,7 @@ apt install -y \
       g++ \
       libterm-readline-perl-perl \
       libyaml-cpp-dev\
+      linux-firmware \
       usbutils \
       vim
 
