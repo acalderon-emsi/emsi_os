@@ -8,7 +8,7 @@ TARGET_DIR=debian_fs
 
 ./debian_mount.sh
 
-cp etc/sources.list ${TARGET_DIR}/etc/sources.list
+cp etc/sources.list ${TARGET_DIR}/etc/apt/sources.list
 cp scripts/debian_emsi.sh ${TARGET_DIR}/tmp
 
 sudo chmod +x ${TARGET_DIR}/tmp/debian_emsi.sh
