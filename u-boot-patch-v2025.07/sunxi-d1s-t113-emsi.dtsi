@@ -8,7 +8,7 @@
 
 / {
 	aliases {
-		serial3 = &uart0;
+		serial3 = &uart3;
 	};
 
 	chosen {
