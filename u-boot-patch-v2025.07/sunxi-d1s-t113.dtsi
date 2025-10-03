@@ -633,7 +633,7 @@
 			resets = <&ccu RST_BUS_EMAC>;
 			reset-names = "stmmaceth";
 			syscon = <&syscon>;
-			status = "disabled";
+			status = "ok";
 
 			mdio: mdio {
 				compatible = "snps,dwmac-mdio";
