@@ -6,7 +6,6 @@ cd $SCRIPT_DIR
 
 cp linux-patch-6.16.9/sun8i-t113s-emsi-gateway.dts linux/arch/arm/boot/dts/allwinner
 cp linux-patch-6.16.9/sunxi-d1s-t113-emsi.dtsi     linux/arch/arm/boot/dts/allwinner
-cp linux-patch-6.16.9/sunxi-d1s-t113.dtsi          linux/arch/riscv/boot/dts/allwinner
 # cp linux-patch-6.16.9/config  linux/.config
 
 patch -d linux -p1 <  linux-patch-6.16.9/0001-emsi-dtb-reference.patch 
