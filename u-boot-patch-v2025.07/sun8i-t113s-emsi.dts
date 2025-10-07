@@ -34,29 +34,3 @@
 };
 
 
-&emac0 {
-    pinctrl-0 = <&emac0_rmii_pins>;
-    pinctrl-names = "default";
-    phy-handle = <&ext_rmii_phy>;
-    phy-mode = "rmii";
-    phy-supply = <&reg_vcc_3v3>; /* Opcional: si la PHY tiene un regulador dedicado */
-    status = "okay";
-};
-
-&mdio0 {
-    ext_rmii_phy: ethernet-phy@1 {
-        compatible = "ethernet-phy-id001c.c816"; /* ID específico para RTL8201F */
-        reg = <1>; /* Dirección de la PHY en el bus MDIO */
-        reset-gpios = <&pio 4 10 GPIO_ACTIVE_LOW>; /* GPIO de reset (ej: PE10), ajustar según su hardware */
-        reset-assert-us = <10000>;
-        reset-deassert-us = <10000>;
-    };
-};
-
-/* Definición de los pines para RMII (ejemplo usando el puerto G) */
-&pio {
-    emac0_rmii_pins: rmii-pins {
-        pins = "PG0", "PG1", "PG2", "PG3", "PG4", "PG5", "PG6";
-        function = "emac0";
-    };
-};
