@@ -8,7 +8,10 @@
 
 / {
 	aliases {
-		serial3 = &uart0;
+		serial0 = &uart0;
+		serial1 = &uart1;
+		serial3 = &uart3;
+		serial4 = &uart4;		
 	};
 
 	chosen {
@@ -107,16 +110,28 @@
 	vcc-pg-supply = <&reg_3v3>;
 };
 
-&uart3 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&uart3_pb_pins>;
-	status = "okay";
-};
-
 &uart0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart0_pe2_pins>;
 	status = "okay";
+};
+
+&uart1 {        
+        pinctrl-names = "default";
+        pinctrl-0 = <&uart1_pg6_pins>;
+        status = "okay";
+};
+
+&uart3 {        
+        pinctrl-names = "default";
+        pinctrl-0 = <&uart3_pb_pins>;
+        status = "okay";
+};
+
+&uart4 {        
+        pinctrl-names = "default";
+        pinctrl-0 = <&uart4_pg_pins>;
+        status = "okay";
 };
 
 /* The USB-C socket has its CC pins pulled to GND, so is hardwired as a UFP. */
