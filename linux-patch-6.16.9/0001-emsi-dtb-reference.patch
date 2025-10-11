@@ -9,34 +9,4 @@ index d799ad153b37..fbef59029604 100644
 +	sun8i-t113s-emsi-gateway.dtb \
  	sun8i-t3-cqa3t-bv3.dtb \
  	sun8i-v3-sl631-imx179.dtb \
- 	sun8i-v3s-anbernic-rg-nano.dtb \
-diff --git a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-index e4175adb028d..fc6a25d37911 100644
---- a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-+++ b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-@@ -126,6 +126,12 @@ spi0_pins: spi0-pins {
- 				function = "spi0";
- 			};
- 
-+			/omit-if-no-ref/
-+			uart0_pe2_pins: uart0-pe2-pins {
-+				pins = "PE2", "PE3";
-+				function = "uart0";
-+			};
-+
- 			/omit-if-no-ref/
- 			uart1_pg6_pins: uart1-pg6-pins {
- 				pins = "PG6", "PG7";
-@@ -143,6 +149,12 @@ uart3_pb_pins: uart3-pb-pins {
- 				pins = "PB6", "PB7";
- 				function = "uart3";
- 			};
-+
-+			/omit-if-no-ref/
-+			uart4_pg_pins: uart3-pg-pins {
-+				pins = "PG2", "PG3";
-+				function = "uart4";
-+			};
- 		};
- 
- 		ccu: clock-controller@2001000 {
+ 	sun8i-v3s-anbernic-rg-nano.dtb
