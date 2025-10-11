@@ -8,6 +8,7 @@
 
 / {
 	aliases {
+		ethernet0 = &emac;
 		serial0 = &uart0;
 		serial1 = &uart1;
 		serial3 = &uart3;
@@ -132,27 +133,28 @@
 };
 
 &emac {
+	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&rmii_pe_pins>;
-	phy-mode = "rmii";	
-    	clocks = <&ccu CLK_BUS_EMAC>;
-    	clock-names = "stmmaceth";
-    	resets = <&ccu RST_BUS_EMAC>;
-    	reset-names = "stmmaceth";	
-	status = "okay";    
+	phy-mode = "rmii";
+
+	clocks = <&ccu CLK_BUS_EMAC>;
+	clock-names = "stmmaceth";
+	resets = <&ccu RST_BUS_EMAC>;
+	reset-names = "stmmaceth";
+
+	phy-handle = <&rmii_phy>;
+
+	mdio {
+		compatible = "snps,dwmac-mdio";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		rmii_phy: ethernet-phy@1 {
+			reg = <1>;
+			compatible = "ethernet-phy-ieee802.3-c22";
+		};
+	};
 };
 
-&mdio {
-	status = "okay";
-	compatible = "snps,dwmac-mdio";	
-	reset-assert-us = <10000>;
-	reset-post-delay-us = <150000>;
-	reset-deassert-us = <150000>;
-    
-        phy0: ethernet-phy@0 {
-            reg = <0>;
-            compatible = "ethernet-phy-id001c.c816"; /* RTL8201 */
-            /* reset-gpios = <&pio 6 7 GPIO_ACTIVE_LOW>; */ /* opcional */
-        };
-};
 
