@@ -6,12 +6,15 @@ cd $SCRIPT_DIR
 
 cp linux-patch-6.16.9/sun8i-t113s-emsi-gateway.dts linux/arch/arm/boot/dts/allwinner
 cp linux-patch-6.16.9/sunxi-d1s-t113-emsi.dtsi     linux/arch/arm/boot/dts/allwinner
-# cp linux-patch-6.16.9/config  linux/.config
-
-patch -d linux -p1 <  linux-patch-6.16.9/0001-emsi-dtb-reference.patch 
+cp linux-patch-6.16.9/config  linux/.config
 
 cd linux
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- menuconfig
+
+git checkout -f
+
+patch -d . -p1 < ../linux-patch-6.16.9/0001-emsi-dtb-reference.patch
+
+#make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- menuconfig
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- zImage dtbs modules -j4
 
 cd $SCRIPT_DIR

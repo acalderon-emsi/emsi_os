@@ -74,9 +74,6 @@
 	clock-frequency = <24000000>;
 };
 
-&ehci1 {
-	status = "okay";
-};
 
 &mmc0 {
 	pinctrl-0 = <&mmc0_pins>;
@@ -99,6 +96,18 @@
 	status = "okay";
 };
 
+&ehci0 {
+	status = "okay";
+};
+
+&ehci1 {
+	status = "okay";
+};
+
+&ohci0 {
+	status = "okay";
+};
+
 &ohci1 {
 	status = "okay";
 };
@@ -111,20 +120,39 @@
 	vcc-pg-supply = <&reg_3v3>;
 };
 
-
 &uart3 {        
         pinctrl-names = "default";
         pinctrl-0 = <&uart3_pb_pins>;
         status = "okay";
 };
 
-/* The USB-C socket has its CC pins pulled to GND, so is hardwired as a UFP. */
-&usb_otg {
-	dr_mode = "peripheral";
-	status = "okay";
-};
-
 &usbphy {
 	usb1_vbus-supply = <&reg_vcc5v>;
 	status = "okay";
 };
+
+&emac {
+	pinctrl-names = "default";
+	pinctrl-0 = <&rmii_pe_pins>;
+	phy-mode = "rmii";	
+    	clocks = <&ccu CLK_BUS_EMAC>;
+    	clock-names = "stmmaceth";
+    	resets = <&ccu RST_BUS_EMAC>;
+    	reset-names = "stmmaceth";	
+	status = "okay";    
+};
+
+&mdio {
+	status = "okay";
+	compatible = "snps,dwmac-mdio";	
+	reset-assert-us = <10000>;
+	reset-post-delay-us = <150000>;
+	reset-deassert-us = <150000>;
+    
+        phy0: ethernet-phy@0 {
+            reg = <0>;
+            compatible = "ethernet-phy-id001c.c816"; /* RTL8201 */
+            /* reset-gpios = <&pio 6 7 GPIO_ACTIVE_LOW>; */ /* opcional */
+        };
+};
+

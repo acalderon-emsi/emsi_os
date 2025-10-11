@@ -10,10 +10,6 @@
 / {
 	model = "EMSI GATEWAY T113 S3";
 	compatible = "widora,emsi-gateway-t113", "allwinner,sun8i-t113s";
-
-	aliases {
-		ethernet0 = &rtl8189ftv;
-	};
 };
 
 &cpu0 {
@@ -22,13 +18,4 @@
 
 &cpu1 {
 	cpu-supply = <&reg_vcc_core>;
-};
-
-&mmc1 {
-	rtl8189ftv: wifi@1 {
-		reg = <1>;
-		interrupt-parent = <&pio>;
-		interrupts = <6 10 IRQ_TYPE_LEVEL_LOW>; /* PG10 = WL_WAKE_AP */
-		interrupt-names = "host-wake";
-	};
 };
