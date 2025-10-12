@@ -10,7 +10,11 @@ apt install -y locales && locale-gen en_US.UTF-8 && update-locale LANG=en_US.UTF
 
 apt install -y \
       cmake \
+      dosfstools \
+      e2fsprogs \
       firmware-realtek \
+      fdisk \
+      gdisk \
       g++ \
       libterm-readline-perl-perl \
       libyaml-cpp-dev\

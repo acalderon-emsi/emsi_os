@@ -12,7 +12,8 @@
 		serial0 = &uart0;
 		serial1 = &uart1;
 		serial3 = &uart3;
-		serial4 = &uart4;		
+		serial4 = &uart4;
+		serial5 = &uart5;
 	};
 
 	chosen {
@@ -117,12 +118,29 @@
 	vcc-pg-supply = <&reg_3v3>;
 };
 
+&uart1 {        
+        pinctrl-names = "default";
+        pinctrl-0 = <&uart1_pg6_pins>;
+        status = "okay";
+};
+
 &uart3 {        
         pinctrl-names = "default";
         pinctrl-0 = <&uart3_pb_pins>;
         status = "okay";
 };
 
+&uart4 {        
+        pinctrl-names = "default";
+        pinctrl-0 = <&uart4_pg_pins>;
+        status = "okay";
+};
+
+&uart5 {        
+        pinctrl-names = "default";
+        pinctrl-0 = <&uart5_pg_pins>;
+        status = "okay";
+};
 
 &emac {
 	status = "okay";
