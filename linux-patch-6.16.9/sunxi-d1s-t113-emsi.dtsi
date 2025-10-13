@@ -187,8 +187,11 @@
 	status = "okay";
 };
 
-
 &usbphy {
 	vbus-supply = <&reg_usb1_vbus>;
+	status = "okay";
+};
+
+&wdt {
 	status = "okay";
 };

@@ -20,7 +20,8 @@ apt install -y \
       libyaml-cpp-dev\
       parted \
       usbutils \
-      vim
+      vim \
+      watchdog
 
 apt install -y python3 \
             python3-venv \
