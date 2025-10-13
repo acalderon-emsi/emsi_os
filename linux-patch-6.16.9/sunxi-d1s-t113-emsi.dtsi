@@ -30,6 +30,16 @@
 		};
 	};
 
+	gpio_init {
+		compatible = "gpio-leds";
+
+		pcie_enable {
+		    label = "PCIE_PWREN";
+		    gpios = <&pio 6 0 GPIO_ACTIVE_HIGH>; /* PG0 */
+		    default-state = "on";
+		};
+	};
+	    
 	/* board wide 5V supply directly from the USB-C socket */
 	reg_vcc5v: regulator-5v {
 		compatible = "regulator-fixed";
