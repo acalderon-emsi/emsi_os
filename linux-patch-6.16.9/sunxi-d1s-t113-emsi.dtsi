@@ -20,22 +20,24 @@
 		stdout-path = "serial3:115200n8";
 	};
 
-	leds {
-		compatible = "gpio-leds";
-
-		led-0 {
-			color = <LED_COLOR_ID_BLUE>;
-			function = LED_FUNCTION_STATUS;
-			gpios = <&pio 3 22 GPIO_ACTIVE_LOW>; /* PD22 */
-		};
-	};
-
 	gpio_init {
 		compatible = "gpio-leds";
 
 		pcie_enable {
 		    label = "PCIE_PWREN";
 		    gpios = <&pio 6 0 GPIO_ACTIVE_HIGH>; /* PG0 */
+		    default-state = "on";
+		};
+
+		usb_enable {
+		    label = "USB_PWREN";
+		    gpios = <&pio 3 20 GPIO_ACTIVE_HIGH>; /* PD20 */
+		    default-state = "on";
+		};
+
+		working-led {
+		    label = "WORKING_LED";
+		    gpios = <&pio 6 1 GPIO_ACTIVE_HIGH>; /* PG1 */
 		    default-state = "on";
 		};
 	};
@@ -82,7 +84,6 @@
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
 		regulator-enable-ramp-delay = <1000>;
-		gpio = <&pio 3 20 GPIO_ACTIVE_HIGH>; /* PD20 */
 		enable-active-high;
 		regulator-boot-on;
 		regulator-always-on;
@@ -178,22 +179,18 @@
 };
 
 &ehci0 {
-	drvvbus-supply = <&reg_usb1_vbus>;
 	status = "okay";
 };
 
 &ehci1 {
-	drvvbus-supply = <&reg_usb1_vbus>;
 	status = "okay";
 };
 
 &ohci0 {
-	drvvbus-supply = <&reg_usb1_vbus>;
 	status = "okay";
 };
 
 &ohci1 {
-	drvvbus-supply = <&reg_usb1_vbus>;
 	status = "okay";
 };
 

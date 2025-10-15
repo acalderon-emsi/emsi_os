@@ -1,5 +1,8 @@
 #!/bin/bash
 
+SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
+cd $SCRIPT_DIR
+
 export DEBIAN_FRONTEND=noninteractive
 export LC_ALL=C
 export LANG=C
@@ -19,6 +22,7 @@ apt install -y \
       libterm-readline-perl-perl \
       libyaml-cpp-dev\
       parted \
+      sudo \
       usbutils \
       vim \
       watchdog
@@ -42,3 +46,4 @@ apt install -y \
 	modemmanager \
 	mobile-broadband-provider-info
 
+./emsi_user.sh
