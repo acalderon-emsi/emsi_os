@@ -22,6 +22,7 @@ apt install -y \
       libterm-readline-perl-perl \
       libyaml-cpp-dev\
       parted \
+      picocom \
       sudo \
       usbutils \
       vim \
