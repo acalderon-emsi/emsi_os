@@ -38,6 +38,7 @@ apt install -y  \
 	openssh-server \
 	openvpn \
 	strongswan \
+	strongswan-starter \
 	strongswan-swanctl \
 	wireguard \
 	xl2tpd
@@ -48,3 +49,7 @@ apt install -y \
 	mobile-broadband-provider-info
 
 ./emsi_user.sh
+
+echo gw > /etc/hostname
+echo "127.0.0.1 gw" >> /etc/hosts
+
