@@ -1,5 +1,8 @@
 #!/bin/bash
 
+SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
+cd $SCRIPT_DIR
+
 echo "Mounting filesystems. proc, sys, dev"
 
 TARGET_DIR=debian_fs

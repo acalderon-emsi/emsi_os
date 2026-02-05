@@ -1,7 +1,6 @@
 #!/bin/bash
 
 SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
-
 cd $SCRIPT_DIR
 
 cp linux-patch-6.16.9/sun8i-t113s-emsi-gateway.dts linux/arch/arm/boot/dts/allwinner

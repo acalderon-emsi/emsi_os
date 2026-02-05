@@ -13,6 +13,7 @@ apt install -y locales && locale-gen en_US.UTF-8 && update-locale LANG=en_US.UTF
 
 apt install -y \
       cmake \
+      cron \
       dosfstools \
       e2fsprogs \
       firmware-realtek \
@@ -47,6 +48,8 @@ apt install -y \
 	network-manager \
 	modemmanager \
 	mobile-broadband-provider-info
+
+apt-get clean
 
 ./emsi_user.sh
 
